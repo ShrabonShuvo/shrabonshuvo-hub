@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="Meet Shrabon Shuvo and explore the ventures building a more thoughtful, connected future.">
+  <title>Shrabon Shuvo — A home for good ideas</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10110f;
+      --surface: #171916;
+      --surface-hover: #1d201c;
+      --text: #f2f1e9;
+      --muted: #a4a69d;
+      --line: rgba(242, 241, 233, .12);
+      --accent: #c4f06a;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(196, 240, 106, .09), transparent 46%),
+        var(--bg);
+    }
+    a { color: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 100svh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -.025em;
+      text-decoration: none;
+    }
+    .mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(196, 240, 106, .5);
+      border-radius: 50%;
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 16px;
+    }
+    .top-note {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    main { flex: 1; }
+    .intro {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(72px, 12vw, 142px) 0 70px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 25px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after {
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+      opacity: .7;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(48px, 8.5vw, 88px);
+      font-weight: 400;
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+    h1 span { color: var(--accent); font-style: italic; }
+    .intro-copy {
+      max-width: 510px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 17px);
+      line-height: 1.75;
+    }
+    .ventures-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 17px;
+    }
+    .ventures-heading h2 {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .ventures-heading span { color: #777a71; font-size: 12px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-bottom: 64px;
+    }
+    .card {
+      position: relative;
+      min-height: 258px;
+      display: flex;
+      flex-direction: column;
+      padding: 25px 24px 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 55%), var(--surface);
+      text-decoration: none;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(196, 240, 106, .45);
+      background-color: var(--surface-hover);
+    }
+    .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .card-number { color: #777a71; font-size: 11px; letter-spacing: .12em; }
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--accent);
+    }
+    .card-icon svg { width: 16px; height: 16px; }
+    .card h3 {
+      margin: 35px 0 9px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: -.035em;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 26px;
+      color: #82857b;
+      font-size: 11px;
+      letter-spacing: .035em;
+    }
+    .card-arrow { color: var(--accent); font-size: 18px; transition: transform .2s ease; }
+    .card:hover .card-arrow { transform: translate(3px, -3px); }
+
+    footer {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      color: #85877f;
+      font-size: 12px;
+    }
+    footer p { margin: 0; }
+    .footer-note { color: #65685f; }
+
+    @media (max-width: 720px) {
+      .page { width: min(100% - 36px, 520px); }
+      .topbar { height: 72px; }
+      .intro { padding: 82px 0 58px; }
+      .cards { grid-template-columns: 1fr; gap: 11px; padding-bottom: 44px; }
+      .card { min-height: 220px; padding: 22px; }
+      .card h3 { margin-top: 27px; }
+      .card-bottom { padding-top: 22px; }
+    }
+    @media (max-width: 420px) {
+      .page { width: calc(100% - 32px); }
+      .top-note { font-size: 10px; }
+      .intro { padding-top: 68px; }
+      footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 6px; padding: 18px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="wordmark" href="https://shrabonshuvo.live" aria-label="Shrabon Shuvo home">
+        <span class="mark" aria-hidden="true">S</span>
+        <span>Shrabon Shuvo</span>
+      </a>
+      <span class="top-note">Ideas into impact</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A small universe of ventures</p>
+        <h1 id="page-title">Building with<br><span>intention.</span></h1>
+        <p class="intro-copy">I’m Shrabon Shuvo. I bring thoughtful ideas to life through technology, mobility, and the things we choose to wear every day.</p>
+      </section>
+
+      <section aria-labelledby="ventures-title">
+        <div class="ventures-heading">
+          <h2 id="ventures-title">Explore the ventures</h2>
+          <span>Three paths, one purpose</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="https://thinkovator.shrabonshuvo.live" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-number">01 / THINK</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M8.2 14.5A7 7 0 1 1 15.8 14.5c-.9.7-1.3 1.4-1.5 2.5h-4.6c-.2-1.1-.6-1.8-1.5-2.5Z"/><path d="M12 3v2M5.6 5.6 7 7M3 12h2M17 7l1.4-1.4"/></svg>
+              </span>
+            </div>
+            <h3>Thinkovator Network</h3>
+            <p>A community for technology, creativity, and ideas that move us forward.</p>
+            <div class="card-bottom"><span>Tech &amp; innovation organization</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          </a>
+
+          <a class="card" href="https://trustgo.shrabonshuvo.live" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-number">02 / MOVE</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.2-7.2A2 2 0 0 0 15.8 8H8.2a2 2 0 0 0-2 1.8L5 17Z"/><path d="M5 13h14M8 17v2M16 17v2M8 11h.01M16 11h.01"/><circle cx="7" cy="17" r="1"/><circle cx="17" cy="17" r="1"/></svg>
+              </span>
+            </div>
+            <h3>TrustGo Bangladesh</h3>
+            <p>Everyday journeys, made easier with a more connected way to get around.</p>
+            <div class="card-bottom"><span>Ride-sharing &amp; mobility</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          </a>
+
+          <a class="card" href="https://featherlite.shrabonshuvo.live" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-number">03 / WEAR</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 4 2 4-2 5 3-2 4-3-1v10H8V10l-3 1-2-4 5-3Z"/><path d="m8 4 1.5 4h5L16 4"/></svg>
+              </span>
+            </div>
+            <h3>Featherlite Bangladesh</h3>
+            <p>Considered essentials and a minimalist lookbook for everyday living.</p>
+            <div class="card-bottom"><span>Clothing showcase &amp; lookbook</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Shrabon Shuvo</p>
+      <p class="footer-note">Made with curiosity, in Bangladesh.</p>
+    </footer>
+  </div>
+</body>
+</html>

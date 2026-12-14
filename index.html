@@ -7,9 +7,9 @@
   <style>
     :root {
       --bg: #050507;
-      --surface: rgba(18, 20, 28, 0.78);
-      --surface-hover: rgba(26, 30, 42, 0.92);
-      --border: rgba(255, 255, 255, 0.1);
+      --surface: rgba(16, 18, 25, 0.82);
+      --surface-hover: rgba(24, 28, 39, 0.95);
+      --border: rgba(255, 255, 255, 0.11);
       --text: #f5f7fb;
       --muted: #9aa3b2;
       --accent: #7dd3fc;
@@ -52,13 +52,13 @@
       padding: 0 1.5rem;
     }
 
-    /* Top Bar */
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 10;
       backdrop-filter: blur(12px);
-      background: rgba(5, 5, 7, 0.72);
+      background: rgba(5, 5, 7, 0.75);
       border-bottom: 1px solid var(--border);
     }
 
@@ -66,13 +66,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      height: 70px;
     }
 
     .brand {
       font-weight: 700;
-      letter-spacing: 0.04em;
-      font-size: 1rem;
+      letter-spacing: 0.05em;
+      font-size: 0.95rem;
       color: var(--text);
       text-decoration: none;
     }
@@ -96,26 +96,26 @@
 
     /* Hero */
     .hero {
-      padding: 5.5rem 0 4rem;
+      padding: 5.25rem 0 3.75rem;
     }
 
     .eyebrow {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .hero-title {
-      font-size: clamp(2.8rem, 7.5vw, 5.6rem);
-      line-height: 1.02;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: 1.03;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: transparent;
       -webkit-text-stroke: 1.5px rgba(245, 247, 251, 0.92);
       transition: all 0.25s ease;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
     }
 
     .hero-title:hover {
@@ -124,10 +124,10 @@
     }
 
     .hero-sub {
-      max-width: 680px;
-      font-size: 1.15rem;
+      max-width: 660px;
+      font-size: 1.1rem;
       color: var(--muted);
-      margin-bottom: 2.75rem;
+      margin-bottom: 2.5rem;
     }
 
     .hero-grid {
@@ -135,43 +135,43 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
       border-top: 1px solid var(--border);
-      padding-top: 2rem;
+      padding-top: 1.85rem;
     }
 
     .mini-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
     .mini-value {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text);
       font-weight: 500;
     }
 
     /* Sections */
     section {
-      padding: 4.5rem 0;
+      padding: 4.25rem 0;
       border-top: 1px solid var(--border);
     }
 
     .section-head {
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
     }
 
     .section-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -187,7 +187,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.75rem;
+      padding: 1.6rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -201,39 +201,74 @@
       background: var(--surface-hover);
     }
 
-    .status {
-      display: inline-block;
-      font-size: 0.72rem;
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: #0c0f16;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .coming-pill {
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--accent);
       background: var(--accent-soft);
+      border: 1px solid rgba(125, 211, 252, 0.25);
       padding: 0.28rem 0.65rem;
       border-radius: 999px;
-      margin-bottom: 0.9rem;
+      white-space: nowrap;
     }
 
     .card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 0.6rem;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.93rem;
     }
 
-    .card-link {
+    .visit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
       color: var(--text);
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    .card-link:hover {
+    .visit-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
       color: var(--accent);
     }
 
@@ -241,7 +276,7 @@
     .profile-layout {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
-      gap: 2rem;
+      gap: 1.75rem;
       align-items: start;
     }
 
@@ -249,17 +284,17 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.75rem;
+      padding: 1.65rem;
     }
 
     .panel h3 {
       font-size: 1.15rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
     .panel p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-bottom: 1rem;
     }
 
@@ -277,51 +312,63 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.2rem 1.4rem;
+      padding: 1.15rem 1.35rem;
     }
 
     .highlights strong {
       display: block;
-      font-size: 1rem;
+      font-size: 0.98rem;
       margin-bottom: 0.25rem;
     }
 
     .highlights span {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
 
-    /* Socials Placeholder Section */
-    .socials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 1rem;
+    /* Left-Aligned Social Links */
+    .social-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
+      max-width: 340px;
     }
 
-    .social-slot {
+    .social-item {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: center;
-      min-height: 54px;
-      border-radius: 12px;
-      border: 1px dashed rgba(255, 255, 255, 0.22);
+      justify-content: space-between;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--muted);
+      color: var(--text);
       text-decoration: none;
       font-size: 0.9rem;
-      transition: border-color 0.2s ease, color 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .social-slot:hover {
+    .social-item:hover {
       border-color: var(--accent);
-      color: var(--text);
+      transform: translateX(3px);
+    }
+
+    .social-link-placeholder {
+      color: var(--muted);
+      font-size: 0.8rem;
     }
 
     footer {
-      padding: 2.25rem 0 3rem;
+      padding: 2rem 0 2.75rem;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -383,7 +430,7 @@
       </div>
     </section>
 
-    <!-- Ventures (Middle) -->
+    <!-- Ventures -->
     <section id="ventures">
       <div class="container">
         <div class="section-head">
@@ -392,31 +439,58 @@
         </div>
 
         <div class="ventures-grid">
+          <!-- Thinkovators Network -->
           <article class="card">
             <div>
-              <span class="status">Coming Soon</span>
-              <h3>Thinkovator Network</h3>
+              <div class="card-top">
+                <div class="logo-box">
+                  <img src="logo-thinkovator.png" alt="Thinkovators Network Logo" onerror="this.style.display='none'; this.parentElement.textContent='TN';" />
+                </div>
+                <span class="coming-pill">Coming Soon</span>
+              </div>
+              <h3>Thinkovators Network</h3>
               <p>An innovation and technology network bringing together ideas, student initiatives, and collaborative building.</p>
             </div>
-            <a class="card-link" href="https://thinkovator.shrabonshuvo.live">Visit Subdomain &rarr;</a>
+            <a class="visit-btn" href="thinkovator.html">
+              <span>Visit this business</span>
+              <span>&rarr;</span>
+            </a>
           </article>
 
+          <!-- TrustGo -->
           <article class="card">
             <div>
-              <span class="status">Coming Soon</span>
-              <h3>TrustGo Bangladesh</h3>
+              <div class="card-top">
+                <div class="logo-box">
+                  <img src="logo-trustgo.png" alt="TrustGo Logo" onerror="this.style.display='none'; this.parentElement.textContent='TG';" />
+                </div>
+                <span class="coming-pill">Coming Soon</span>
+              </div>
+              <h3>TrustGo</h3>
               <p>A mobility and ride-sharing platform designed around practical everyday movement across Bangladesh.</p>
             </div>
-            <a class="card-link" href="https://trustgo.shrabonshuvo.live">Visit Subdomain &rarr;</a>
+            <a class="visit-btn" href="trustgo.html">
+              <span>Visit this business</span>
+              <span>&rarr;</span>
+            </a>
           </article>
 
+          <!-- Featherlight -->
           <article class="card">
             <div>
-              <span class="status">Coming Soon</span>
-              <h3>Featherlite Bangladesh</h3>
+              <div class="card-top">
+                <div class="logo-box">
+                  <img src="logo-featherlite.png" alt="Featherlight Logo" onerror="this.style.display='none'; this.parentElement.textContent='FL';" />
+                </div>
+                <span class="coming-pill">Coming Soon</span>
+              </div>
+              <h3>Featherlight</h3>
               <p>A modern clothing showcase centered on clean aesthetics, comfort, and everyday wear.</p>
             </div>
-            <a class="card-link" href="https://featherlite.shrabonshuvo.live">Visit Subdomain &rarr;</a>
+            <a class="visit-btn" href="featherlite.html">
+              <span>Visit this business</span>
+              <span>&rarr;</span>
+            </a>
           </article>
         </div>
       </div>
@@ -459,7 +533,7 @@
       </div>
     </section>
 
-    <!-- Socials (Bottom - Ready for Your Links) -->
+    <!-- Left-Aligned Social Links (Ready for Your URLs) -->
     <section id="connect">
       <div class="container">
         <div class="section-head">
@@ -467,19 +541,38 @@
           <h2 class="section-title">Social Links</h2>
         </div>
 
-        <div class="socials-grid">
-          <a class="social-slot" href="">Social 1</a>
-          <a class="social-slot" href="">Social 2</a>
-          <a class="social-slot" href="">Social 3</a>
-          <a class="social-slot" href="">Social 4</a>
-          <a class="social-slot" href="">Social 5</a>
-        </div>
+        <ul class="social-list">
+          <li>
+            <a class="social-item" href="">
+              <span>Social Link 01</span>
+              <span class="social-link-placeholder">Add URL &rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-item" href="">
+              <span>Social Link 02</span>
+              <span class="social-link-placeholder">Add URL &rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-item" href="">
+              <span>Social Link 03</span>
+              <span class="social-link-placeholder">Add URL &rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-item" href="">
+              <span>Social Link 04</span>
+              <span class="social-link-placeholder">Add URL &rarr;</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:1rem;">
+    <div class="container footer-inner">
       <span>Shrabon Talukder Shuvo</span>
       <span>shrabonshuvo.live</span>
     </div>
